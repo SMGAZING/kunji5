@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <!-- Use Tailwind CSS for a clean and modern look -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .glow-1 {
+            box-shadow: 0 0 15px #38bdf8, 0 0 20px #38bdf8;
+        }
+        .glow-2 {
+            box-shadow: 0 0 15px #22d3ee, 0 0 20px #22d3ee;
+        }
+        .glow-3 {
+            box-shadow: 0 0 15px #a78bfa, 0 0 20px #a78bfa;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Leaderboard Container -->
+    <div class="w-full max-w-md bg-slate-800 rounded-2xl shadow-2xl p-6 border-2 border-slate-700">
+        <h1 class="text-3xl font-bold text-center text-cyan-400 mb-6 tracking-wide">🏆 Streak</h1>
+
+        <!-- Leaderboard List -->
+        <div id="leaderboard-list" class="space-y-4">
+            <!-- Leaderboard items will be dynamically generated here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Sample data for the leaderboard
+        const players = [
+            { name: "Gangster", streak: 12 },
+            { name: "Demon Slyer", streak: 11 },
+            { name: "Prime Goku", streak: 6 },
+            { name: "Nahan", streak: 1 },
+            { name: "Kunji", streak: 1 }
+        ];
+
+        // Function to render the leaderboard
+        function renderLeaderboard() {
+            // Get the container element for the list
+            const leaderboardList = document.getElementById('leaderboard-list');
+            leaderboardList.innerHTML = ''; // Clear previous content
+
+            // Sort players by streak in descending order
+            players.sort((a, b) => b.streak - a.streak);
+
+            // Loop through the sorted players and create a list item for each
+            players.forEach((player, index) => {
+                const position = index + 1;
+                const positionClasses = {
+                    1: "bg-cyan-600 text-black font-bold glow-1",
+                    2: "bg-sky-600 text-black font-bold glow-2",
+                    3: "bg-indigo-600 text-black font-bold glow-3",
+                };
+
+                // Determine the background color and text color for the position
+                const positionBgClass = positionClasses[position] || "bg-slate-700 text-slate-300";
+                
+                // Add a glow class for the top 3 items
+                const itemGlowClass = position <= 3 ? `glow-${position}` : '';
+
+                // Create a div for the leaderboard item
+                const playerElement = document.createElement('div');
+                playerElement.className = `flex items-center justify-between p-4 rounded-xl transition-all duration-300 transform hover:scale-105 ${position > 3 ? 'bg-slate-800' : 'bg-slate-800'} border-2 border-slate-700 ${itemGlowClass}`;
+                playerElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <!-- Position Circle -->
+                        <div class="w-8 h-8 flex items-center justify-center rounded-full text-sm ${positionBgClass}">
+                            ${position}
+                        </div>
+                        <!-- Player Name -->
+                        <span class="text-lg text-slate-100 font-medium">${player.name}</span>
+                    </div>
+                    <!-- Streak Count -->
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold text-emerald-400">${player.streak}</span>
+                    </div>
+                `;
+                leaderboardList.appendChild(playerElement);
+            });
+        }
+
+        // Run the function to render the leaderboard when the page loads
+        document.addEventListener('DOMContentLoaded', renderLeaderboard);
+    </script>
+</body>
+</html>

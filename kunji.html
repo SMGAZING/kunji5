@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUNJI - FUTURE INTERFACE</title>
+    <link rel="icon" href="logo.jpg">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Audiowide&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Enhanced Animated Background Grid */
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .grid-lines::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Enhanced Floating Particles */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #ff0080;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            box-shadow: 0 0 10px #ff0080;
+        }
+
+        .particle:nth-child(even) {
+            background: #00ffff;
+            box-shadow: 0 0 10px #00ffff;
+        }
+
+        .particle:nth-child(3n) {
+            background: #ffff00;
+            box-shadow: 0 0 10px #ffff00;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 1; }
+            50% { transform: translateY(-30px) rotate(180deg) scale(1.5); opacity: 0.7; }
+        }
+
+        /* Scanning Effect */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scan 3s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Enhanced Futuristic Title */
+        h1 {
+            font-family: 'Audiowide', cursive;
+            background: linear-gradient(45deg, #ff0080, #00ffff, #ffff00, #ff0080);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 4rem;
+            font-weight: 900;
+            text-shadow: 0 0 30px rgba(255,0,128,0.5);
+            letter-spacing: 0.3em;
+            position: relative;
+        }
+
+        h1::before {
+            content: 'KUNJI     ';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff0080, #00ffff, #ffff00, #ff0080);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite reverse;
+            opacity: 0.3;
+            filter: blur(2px);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Enhanced Profile Picture Container */
+        .profile-pic-container {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 3px solid #00ffff;
+            margin: 0px auto 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px rgba(0,255,255,0.4),
+                0 0 60px rgba(0,255,255,0.3),
+                inset 0 0 30px rgba(0,255,255,0.1);
+            position: relative;
+            animation: profileGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes profileGlow {
+            0% { 
+                box-shadow: 0 0 30px rgba(0,255,255,0.4), 0 0 60px rgba(0,255,255,0.3), inset 0 0 30px rgba(0,255,255,0.1);
+                transform: scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 50px rgba(0,255,255,0.6), 0 0 80px rgba(0,255,255,0.4), inset 0 0 40px rgba(0,255,255,0.2);
+                transform: scale(1.02);
+            }
+        }
+
+        .profile-pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            filter: contrast(1.2) brightness(1.1);
+        }
+
+        .profile-pic-container::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #00ffff, #ff0080, #ffff00, #00ffff);
+            border-radius: 50%;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        .profile-pic-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: conic-gradient(from 0deg, transparent, rgba(0,255,255,0.3), transparent);
+            border-radius: 50%;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Change Pic Link */
+        .change-pic-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .change-pic-link a {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            border: 2px solid #00ffff;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(0,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .change-pic-link a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .change-pic-link a:hover::before {
+            left: 100%;
+        }
+
+        .change-pic-link a:hover {
+            background: rgba(0,255,255,0.2);
+            box-shadow: 0 0 25px rgba(0,255,255,0.6);
+            transform: translateY(-3px);
+        }
+
+        /* Enhanced Points Display */
+        .points-display-div {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff0080;
+            border-radius: 25px;
+            margin-left: auto;
+            margin-right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ff0080;
+            box-shadow: 
+                0 0 30px rgba(255,0,128,0.4),
+                0 0 60px rgba(255,0,128,0.3);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Remove glowing red from #a0 and update to a clean, modern look */
+        #a0 {
+            box-shadow: none;
+            text-shadow: none;
+            border-color: #00ffff !important;
+            color: #00ffff !important;
+            background: linear-gradient(145deg, rgba(0,255,255,0.08), rgba(0,255,255,0.03));
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .points-display-div::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,128,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .points-display-div:hover::before {
+            left: 100%;
+        }
+
+        .points-display-div::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,0,128,0.1) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: hologram 2s ease-in-out infinite;
+        }
+
+        @keyframes hologram {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Enhanced Special Offer */
+        .special-offer {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffd700;
+            border-radius: 20px;
+            color: #ffd700;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255,215,0,0.4);
+            animation: offerPulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .special-offer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .special-offer:hover::before {
+            left: 100%;
+        }
+
+        @keyframes offerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Enhanced Results Container */
+        .results-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 20px;
+        }
+
+        .result-section {
+            flex: 1;
+            min-width: 280px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .result-section:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .result-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .result-section:hover::before {
+            left: 100%;
+        }
+
+        .result-section h2 {
+            margin-top: 0;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .win-section {
+            border-color: #00ff00;
+            color: #00ff00;
+        }
+
+        .win-section h2 {
+            text-shadow: 0 0 15px rgba(0,255,0,0.6);
+        }
+
+        .loss-section {
+            border-color: #ff0080;
+            color: #ff0080;
+        }
+
+        .loss-section h2 {
+            text-shadow: 0 0 15px rgba(255,0,128,0.6);
+        }
+
+        .result-count {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 25px currentColor;
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Enhanced Button Container */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px auto 20px auto;
+            width: fit-content;
+            flex-wrap: wrap;
+        }
+
+        /* Enhanced Cyber Buttons */
+        .cyber-button {
+            padding: 18px 35px;
+            font-size: 18px;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+
+        .cyber-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .play-button {
+            background: linear-gradient(45deg, #00ff00, #00cc00, #00ff00);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0,255,0,0.4);
+        }
+
+        .play-button:hover {
+            box-shadow: 0 0 50px rgba(0,255,0,0.6);
+        }
+
+        .store-button {
+            background: linear-gradient(45deg, #00ffff, #0080ff, #00ffff);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0,255,255,0.4);
+        }
+
+        .store-button:hover {
+            box-shadow: 0 0 50px rgba(0,255,255,0.6);
+        }
+
+        .city-button {
+            background: linear-gradient(45deg, #ff0080, #cc0066, #ff0080);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255,0,128,0.4);
+        }
+
+        .city-button:hover {
+            box-shadow: 0 0 50px rgba(255,0,128,0.6);
+        }
+
+        .titles-button {
+            background: linear-gradient(45deg, #ff8c00, #cc7000, #ff8c00);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            box-shadow: 0 0 20px 8px #ff8c00, 0 0 40px 16px #ff0000, 0 0 60px 24px #ffd700;
+            text-shadow: 0 0 10px #ff8c00, 0 0 20px #ff0000, 0 0 30px #ffd700;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+        }
+
+        .titles-button:hover {
+            box-shadow: 0 0 50px rgba(255,140,0,0.6);
+        }
+
+        .story-levels-button {
+            background: linear-gradient(45deg, #8a2be2, #6a0dad, #8a2be2);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(138,43,226,0.4);
+        }
+
+        .story-levels-button:hover {
+            box-shadow: 0 0 50px rgba(138,43,226,0.6);
+        }
+
+        /* Enhanced Status Indicators */
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 15px #00ff00;
+            animation: pulse 2s ease-in-out infinite;
+            display: inline-block;
+            margin-right: 12px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.3); }
+        }
+
+        /* Enhanced System Status */
+        .system-status {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #00ffff;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', monospace;
+            padding: 10px;
+            background: rgba(0,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(0,255,255,0.3);
+        }
+
+        /* Energy Bar Effect */
+        .energy-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 200px;
+            height: 20px;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00ffff, #00ff00);
+            background-size: 200% 100%;
+            animation: energyFlow 3s ease-in-out infinite;
+            width: 80%;
+        }
+
+        @keyframes energyFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .leaderboard-button {
+    padding: 15px 30px; /* Spacing inside the button */
+    font-size: 24px;    /* Text size */
+    color: #333;        /* Dark text for contrast */
+    border: none;       /* No border */
+    border-radius: 50px;/* Makes it pill-shaped */
+    cursor: pointer;    /* Changes mouse to a hand on hover */
+    outline: none;      /* Removes outline on click */
+    background-color: #c0c0c0; /* A silver shade */
+    transition: background-color 0.3s ease; /* Smooth color change on hover */
+}
+
+.leaderboard-button:hover {
+    background-color: #a9a9a9; /* Darker silver on hover */
+}
+
+.leaderboard-button:active {
+    background-color: #8b8b8b; /* Even darker silver when clicked */
+}
+    </style>
+</head>
+<body>
+    <!-- Scanning Effect -->
+    <div class="scan-line"></div>
+    
+    <!-- Energy Bar -->
+    <div class="energy-bar">
+        <div class="energy-fill"></div>
+    </div>
+
+    <!-- Enhanced Animated Background Grid -->
+    <div class="grid-lines"></div>
+    
+    <!-- Enhanced Floating Particles -->
+    <div id="particles"></div>
+
+    <!-- Enhanced System Status -->
+    <div class="system-status">
+        <span class="status-indicator"></span>
+        SYSTEM ONLINE - kunji INTERFACE ACTIVE
+        <span class="status-indicator"></span>
+    </div>
+
+    <h1>KUNJI</h1>
+
+    <div class="profile-pic-container">
+        <img src="Kunji.png" alt="KUNJI Profile">
+    </div>
+    
+    <div class="change-pic-link">
+        <a href="add pic.html" target="_blank">ADD PROFILE IMAGE</a>
+    </div>
+
+    <div class="points-display-div" id="a0">
+        425 points
+    </div>
+
+    
+
+    <div class="results-container">
+        <section class="result-section win-section">
+            <h2>VICTORIES</h2>
+            <p class="result-count">1</p>
+            <p>Excellent performance! Continue your winning streak.</p>
+        </section>
+
+        <section class="result-section loss-section">
+            <h2>DEFEATS</h2>
+            <p class="result-count">2</p>
+            <p>Better luck next time!</p>
+        </section>
+    </div>
+
+    <div class="button-container">
+        <a href="game starting.html" target="_blank">
+            <button class="cyber-button play-button">
+                ▶ play
+            </button>
+        </a>
+        <a href="store.html" target="_blank">
+            <button class="cyber-button store-button">
+                 STORE
+            </button>
+        </a>
+        <a href="city.html" target="_blank">
+            <button class="cyber-button city-button">
+                CITY 
+            </button>
+        </a>
+      <a href="leaderbord.html">
+        <button class="leaderboard-button">
+    Leaderboard
+</button>
+      </a>
+      
+    </div>
+
+    <script>
+        // Enhanced floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', createParticles);
+        
+        // Enhanced click effects to buttons
+        document.querySelectorAll('.cyber-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+        
+        // Enhanced hover effects to result sections
+        document.querySelectorAll('.result-section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Add typing effect to title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Add glitch effect to title
+        function addGlitchEffect() {
+            const title = document.querySelector('h1');
+            setInterval(() => {
+                title.style.textShadow = `0 0 30px rgba(255,0,128,0.5), ${Math.random() * 10}px 0 rgba(0,255,255,0.5)`;
+                setTimeout(() => {
+                    title.style.textShadow = '0 0 30px rgba(255,0,128,0.5)';
+                }, 100);
+            }, 3000);
+        }
+
+        // Initialize effects
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            addGlitchEffect();
+        });
+    </script>
+</body>
+</html>

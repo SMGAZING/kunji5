@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W-clash/levels</title>
+    <link rel="icon" href="logo.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #00ffff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #ff00ff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ffff00, transparent),
+                radial-gradient(1px 1px at 130px 80px, #00ff00, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: sparkle 20s linear infinite;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        /* Main container */
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Title styling */
+        .game-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 3rem;
+            text-align: center;
+            letter-spacing: 0.1em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Difficulty wrapper */
+        .difficulty-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Difficulty container styling */
+        .difficulty-container {
+            position: relative;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border: 2px solid transparent;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .difficulty-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .difficulty-container:hover::before {
+            left: 100%;
+        }
+
+        .difficulty-container:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Difficulty-specific styling */
+        .easy {
+            background: linear-gradient(135deg, #00ff00, #008000);
+            border-color: #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+
+        .easy:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.6);
+        }
+
+        .medium {
+            background: linear-gradient(135deg, #ffff00, #ffaa00);
+            border-color: #ffff00;
+            box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+            color: #000;
+        }
+
+        .medium:hover {
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.6);
+        }
+
+        .hard {
+            background: linear-gradient(135deg, #ff6600, #ff0000);
+            border-color: #ff6600;
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+        }
+
+        .hard:hover {
+            box-shadow: 0 0 30px rgba(255, 102, 0, 0.6);
+        }
+
+        .insane {
+            background: linear-gradient(135deg, #ff00ff, #800080);
+            border-color: #ff00ff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        .insane:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+        }
+
+        .impossible {
+            background: linear-gradient(135deg, #6600ff, #000000);
+            border-color: #6600ff;
+            box-shadow: 0 0 20px rgba(102, 0, 255, 0.3);
+        }
+
+        .impossible:hover {
+            box-shadow: 0 0 30px rgba(102, 0, 255, 0.6);
+        }
+
+        /* Link styling */
+        .difficulty-container a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2.5rem;
+            }
+            
+            .difficulty-wrapper {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .difficulty-container {
+                padding: 25px 15px;
+                font-size: 1.1em;
+            }
+        }
+
+        /* Loading animation for page load */
+        .game-container {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glitch effect for title */
+        .game-title::before,
+        .game-title::after {
+            content: 'W-CLASH LEVELS';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        .game-title::before {
+            animation: glitch 0.3s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+
+        .game-title::after {
+            animation: glitch 0.3s infinite reverse;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">W-CLASH LEVELS</h1>
+        <p class="subtitle">SELECT YOUR CHALLENGE</p>
+        
+        <div class="difficulty-wrapper">
+            <a href="game ply @2.html" target="_blank">
+                <div class="difficulty-container easy">EASY</div>
+            </a>
+            <a href="m.html" target="_blank">
+                <div class="difficulty-container medium">MEDIUM</div>
+            </a>
+            <a href="h.html" target="_blank">
+                <div class="difficulty-container hard">HARD</div>
+            </a>
+            <a href="in.html" target="_blank">
+                <div class="difficulty-container insane">INSANE</div>
+            </a>
+            <a href="imp.html" target="_blank">
+                <div class="difficulty-container impossible">IMPOSSIBLE</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

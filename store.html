@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTURE STORE</title>
+    <link rel="icon" href="logo.jpg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+        }
+        
+        .futuristic-title {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ff00);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .neon-glow {
+            box-shadow: 
+                0 0 5px currentColor,
+                0 0 10px currentColor,
+                0 0 15px currentColor,
+                0 0 20px currentColor;
+        }
+        
+        .cyber-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+        
+        .hologram-effect {
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            background-size: 200% 200%;
+            animation: hologram 2s ease-in-out infinite;
+        }
+        
+        @keyframes hologram {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ffff;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+        }
+        
+        .cyber-button {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        .cyber-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,255,255,0.3);
+        }
+        
+        .grid-lines {
+            background-image: 
+                linear-gradient(rgba(0,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .price-tag {
+            background: linear-gradient(45deg, #ff0080, #ff4080);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 0 10px rgba(255,0,128,0.5);
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 10px #00ff00;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative">
+    <!-- Animated Background Grid -->
+    <div class="grid-lines fixed inset-0 pointer-events-none"></div>
+    
+    <!-- Floating Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none"></div>
+    
+    <div class="relative z-10 p-6 flex flex-col items-center justify-center min-h-screen">
+        <!-- Futuristic Header -->
+        <div class="text-center mb-12">
+            <h1 class="futuristic-title text-6xl font-black mb-4 tracking-wider">
+                FUTURE STORE
+            </h1>
+            <div class="flex items-center justify-center space-x-4 mb-4">
+                <div class="status-indicator"></div>
+                <span class="text-cyan-400 font-semibold tracking-wider">SYSTEM ONLINE</span>
+                <div class="status-indicator"></div>
+            </div>
+            <p class="text-gray-400 font-light tracking-wide">SELECT YOUR URBAN DEVELOPMENT MODULES</p>
+        </div>
+
+        <!-- Futuristic Store Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 max-w-7xl w-full">
+            <!-- House Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-cyan-400 neon-glow">HOUSE</h2>
+                        <span class="price-tag">30 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Residential module for citizen housing</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Police Station Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-blue-400 neon-glow">POLICE STATION</h2>
+                        <span class="price-tag">80 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Law enforcement & security hub</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hospital Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-green-400 neon-glow">HOSPITAL</h2>
+                        <span class="price-tag">120 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Medical care & emergency services</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Restaurant Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-orange-400 neon-glow">RESTAURANT</h2>
+                        <span class="price-tag">100 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Food service & dining facilities</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- School Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-purple-400 neon-glow">SCHOOL</h2>
+                        <span class="price-tag">115 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Educational facility for youth</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industries Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-indigo-400 neon-glow">INDUSTRIES</h2>
+                        <span class="price-tag">125 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Corporate offices & workplaces</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entertainment Hubs Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-pink-400 neon-glow">ENTERTAINMENT</h2>
+                        <span class="price-tag">130 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Recreation & leisure centers</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bars Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-red-400 neon-glow">BARS</h2>
+                        <span class="price-tag">140 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Nightlife & social venues</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Coming Soon Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-yellow-400 neon-glow">LOAN</h2>
+                        <span class="price-tag">5 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Quick financial assistance</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-red-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-cyan-400 neon-glow">CLUE FINDER</h2>
+                        <span class="price-tag">TBA</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">the clue finder</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-red-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-red-400">UNAVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fire Station Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-amber-400 neon-glow">FIRE STATION</h2>
+                        <span class="price-tag">90 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Emergency response & fire safety</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Power Plant Module -->
+            <div class="cyber-card p-6 rounded-2xl hover:scale-105 transition-all duration-500 group cursor-pointer">
+                <div class="hologram-effect absolute inset-0 rounded-2xl"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-lime-400 neon-glow">POWER PLANT</h2>
+                        <span class="price-tag">300 PTS</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">Energy generation & grid support</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-green-400">AVAILABLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coming Soon (Unavailable) Module -->
+            <div class="cyber-card p-6 rounded-2xl opacity-60 group cursor-not-allowed">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-2xl font-bold text-gray-400">COMING SOON</h2>
+                        <span class="price-tag bg-gray-600">TBA</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed">Module under development</p>
+                    <div class="mt-4 flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                        <span class="text-xs text-yellow-400">DEVELOPING</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="mt-16 text-center">
+            <div class="cyber-card p-8 rounded-2xl max-w-2xl mx-auto">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4 tracking-wider">MISSION BRIEF</h2>
+                <p class="text-gray-300 leading-relaxed mb-6">
+                    Capture a visual record of your selections and transmit to your commanding officer. 
+                    Specify which modules you wish to acquire for your urban development project.
+                </p>
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                    <span class="text-red-400 font-semibold">SCREENSHOT REQUIRED</span>
+                    <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- Navigation Button -->
+        <div class="fixed bottom-8 left-8 z-20">
+            <a href="demon slyer.html" class="cyber-button px-8 py-4 rounded-xl text-white font-bold text-lg tracking-wider hover:text-black transition-colors duration-300 flex items-center space-x-3 group">
+                <svg class="w-6 h-6 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                <span>RETURN TO BASE</span>
+            </a>
+        </div>
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize particles on load
+        document.addEventListener('DOMContentLoaded', createParticles);
+        
+        // Add click effects to cards
+        document.querySelectorAll('.cyber-card').forEach(card => {
+            card.addEventListener('click', function() {
+                if (!this.classList.contains('cursor-not-allowed')) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

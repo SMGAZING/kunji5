@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W-clash/insane</title>
+    <link rel="icon" href="logo.jpg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Orbitron', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #2c5364 100%);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, #00ffe7 0%, transparent 70%),
+                        radial-gradient(circle, #ff00cc 0%, transparent 70%);
+            animation: moveBg 8s linear infinite alternate;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        @keyframes moveBg {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20%, 10%) scale(1.1); }
+        }
+        h4 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #00ffe7;
+            text-shadow: 0 0 8px #00ffe7, 0 0 16px #00ffe7;
+            margin-bottom: 0.5em;
+            z-index: 1;
+        }
+        hr {
+            border: none;
+            height: 3px;
+            width: 60%;
+            background: linear-gradient(90deg, #00ffe7, #ff00cc);
+            box-shadow: 0 0 12px #00ffe7, 0 0 24px #ff00cc;
+            margin: 1em 0 2em 0;
+            z-index: 1;
+        }
+        h1 {
+            font-size: 4rem;
+            color: #fff;
+            letter-spacing: 8px;
+            text-shadow: 0 0 16px #00ffe7, 0 0 32px #ff00cc, 0 0 64px #00ffe7;
+            background: linear-gradient(90deg, #00ffe7, #ff00cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <h4>sent the code pin to your mentor</h4>
+    <hr>
+    <h1>0020</h1>
+</body>
+</html>

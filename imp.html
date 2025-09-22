@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W-clash/impossible</title>
+    <link rel="icon" href="logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #2c5364, #1a2980, #26d0ce);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease-in-out infinite;
+        }
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+        h1 {
+            font-family: 'Orbitron', Arial, sans-serif;
+            font-size: 5vw;
+            color: #00fff7;
+            text-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7, 0 0 80px #00fff7;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-align: center;
+            animation: flicker 2s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { opacity: 1; text-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7, 0 0 80px #00fff7; }
+            50% { opacity: 0.85; text-shadow: 0 0 30px #00fff7, 0 0 60px #00fff7, 0 0 120px #00fff7; }
+            100% { opacity: 1; text-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7, 0 0 80px #00fff7; }
+        }
+        a {
+            display: inline-block;
+            font-family: 'Orbitron', Arial, sans-serif;
+            font-size: 2.5vw;
+            color: #fff;
+            background: linear-gradient(90deg, #00fff7 0%, #1a2980 100%);
+            border: none;
+            border-radius: 40px;
+            padding: 1rem 3rem;
+            text-decoration: none;
+            box-shadow: 0 0 20px #00fff7, 0 0 40px #1a2980;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 2rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        a::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,255,247,0.15);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        a:hover, a:focus {
+            transform: scale(1.08);
+            box-shadow: 0 0 40px #00fff7, 0 0 80px #1a2980;
+        }
+        a:hover::before, a:focus::before {
+            opacity: 1;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 10vw; }
+            a { font-size: 5vw; padding: 0.7rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Hey there, I'M sorry but <br>
+        this level is coming soon
+    </h1>
+    <a href="game starting.html">GO BACK</a>
+</body>
+</html>
